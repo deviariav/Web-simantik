@@ -1,38 +1,214 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Reset & Background Teal di luar */
+body {
+  background-color: #008080; /* Warna hijau tosca khas Windows 95 */
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Kotak Utama (Window) */
+.retro-window {
+  background-color: #c0c0c0; /* Abu-abu standar */
+  width: 800px;
+  border-top: 2px solid #dfdfdf;
+  border-left: 2px solid #dfdfdf;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+  padding: 2px;
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.5);
+}
+
+/* Judul Biru di Atas */
+.title-bar {
+  background: #000080;
   color: white;
+  padding: 4px 8px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  letter-spacing: 1px;
 }
 
-.App-link {
-  color: #61dafb;
+/* Area Konten Putih/Abu */
+.main-content {
+  padding: 15px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Header Section (Logo + Judul) */
+.header-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  border-bottom: 2px groove #dfdfdf;
+  padding-bottom: 10px;
+}
+
+.header-title h1 {
+  font-family: "Times New Roman", serif;
+  font-style: italic;
+  font-size: 2.5rem;
+  margin: 0;
+  color: #444;
+}
+
+.tagline {
+  border: 1px solid #000;
+  background: white;
+  padding: 2px 5px;
+  font-size: 0.8rem;
+  display: inline-block;
+  box-shadow: 2px 2px 0px #888;
+}
+
+/* Filter Area (Radio Buttons) */
+.search-panel {
+  background: #c0c0c0;
+  border: 2px groove #dfdfdf;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.search-options {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.radio-group label {
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+/* Input & Button Retro */
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.retro-input {
+  flex: 1;
+  padding: 5px;
+  border: 2px inset #dfdfdf;
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
+}
+
+.retro-btn {
+  background: #c0c0c0;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+  padding: 5px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.retro-btn:active {
+  border-top: 2px solid #000;
+  border-left: 2px solid #000;
+  border: 2px solid #fff;
+}
+
+/* Tabel Hasil */
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #000080;
+}
+
+.retro-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 2px inset #dfdfdf;
+}
+
+.retro-table th {
+  background: #c0c0c0;
+  border: 1px solid #888;
+  padding: 5px;
+  text-align: left;
+  border-bottom: 2px solid #000;
+}
+
+.retro-table td {
+  border: 1px solid #dfdfdf;
+  padding: 8px;
+  font-size: 0.9rem;
+}
+
+.halal-badge {
+  border: 1px solid green;
+  color: green;
+  padding: 2px 4px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Footer */
+.retro-footer {
+  text-align: center;
+  font-size: 0.7rem;
+  margin-top: 20px;
+  color: #666;
+  border-top: 1px solid white;
+  padding-top: 10px;
+}
+
+/* Gaya untuk Logo Retro dengan Outline Timbul */
+.retro-logo {
+  height: 64px; /* Atur tinggi logo agar pas */
+  width: auto;  /* Lebar menyesuaikan */
+  
+  /* Rahasia bingkai retro "outset" (timbul) */
+  border: 3px outset #dfdfdf;
+  background-color: #c0c0c0; /* Latar belakang abu-abu di dalam bingkai */
+  padding: 2px; /* Jarak sedikit antara gambar dan bingkai */
+}
+
+/* Gaya untuk Kotak SPARQL Log */
+.sparql-box {
+  margin-bottom: 15px;
+  background-color: #c0c0c0;
+  border: 2px groove #dfdfdf;
+  padding: 5px;
+}
+
+.sparql-label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #008000; /* Warna hijau tua ala matrix/code */
+  margin-bottom: 3px;
+}
+
+.sparql-textarea {
+  width: 98%;
+  height: 80px;
+  background-color: #000; /* Latar hitam biar kelihatan canggih */
+  color: #0f0; /* Teks hijau neon */
+  font-family: "Courier New", monospace; /* Font coding jadul */
+  font-size: 0.85rem;
+  border: 2px inset #dfdfdf;
+  resize: vertical; /* Bisa ditarik ukurannya */
+  padding: 5px;
+}
+
+/* ... Kode lama biarkan saja ... */
+
+/* Tambahan untuk Tab Navigasi */
+.active-tab {
+  background-color: #d0d0d0;
+  border: 2px inset #fff !important; /* Efek tombol ditekan */
+  position: relative;
+  top: 1px;
 }
